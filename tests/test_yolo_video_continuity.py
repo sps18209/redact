@@ -2,8 +2,12 @@
 
 import json
 
-import imageio.v2 as iio
-import numpy as np
+import pytest
+
+# Video needs the imageio extra. Without it this file is skipped, like
+# test_yolo.py and test_deface.py, instead of stopping the whole run at collection.
+np = pytest.importorskip("numpy")
+iio = pytest.importorskip("imageio.v2", reason="imageio extra not installed")
 
 from redact import RedactionOptions
 from redact.backends.yolo import YoloBackend
